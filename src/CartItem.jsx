@@ -19,12 +19,21 @@ const CartItem = ({ onContinueShopping }) => {
     const itemTotal = parseFloat(cost.substring(1)) * quantity;
     // 5. Add the resulting value to total
     total += itemTotal;
+     // 6. Return the final total sum
+  return total;
   });
   };
 
   const handleContinueShopping = (e) => {
+    e.preventDefault(); // Prevents default link/form submission behavior
+    if (onContinueShopping) {
+      onContinueShopping(e);
+    }
    
   };
+const handleCheckoutShopping = (e) => {
+  alert('Functionality to be added for future reference');
+};
 
 
 
