@@ -9,7 +9,17 @@ const CartItem = ({ onContinueShopping }) => {
 
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
- 
+ // 1. Initialize a variable total to hold the cumulative sum
+  const total = [];
+   // 2. Iterate over the cart array using cart.forEach()
+  cart.forEach((item) => {
+    // 3. Extract quantity and cost
+    const { quantity, cost } = item;
+     // 4. Convert the cost string to a number and multiply by quantity
+    const itemTotal = parseFloat(cost.substring(1)) * quantity;
+    // 5. Add the resulting value to total
+    total += itemTotal;
+  });
   };
 
   const handleContinueShopping = (e) => {
@@ -34,7 +44,7 @@ const CartItem = ({ onContinueShopping }) => {
 
   return (
     <div className="cart-container">
-      <h2 style={{ color: 'black' }}>Total Cart Amount: ${calculateTotalAmount()}</h2>
+      <h2 style={{ color: 'black' }}>Total Cart Amount: ${calculateTotalAmount(total)}</h2>
       <div>
         {cart.map(item => (
           <div className="cart-item" key={item.name}>
