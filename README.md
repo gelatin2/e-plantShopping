@@ -1,3 +1,5 @@
-# coding-project-template
+#Paradise Nursery
 
-e-plantShopping
+##Where Green Meets Serenity
+
+An online store for plants
